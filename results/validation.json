@@ -1,0 +1,23 @@
+{
+  "status": "pass",
+  "records_checked": 238434,
+  "development_candidates": 22,
+  "primary_policies": 5,
+  "source_files_checked": 5,
+  "checked": [
+    "whole split index ranges",
+    "source hashes",
+    "full-prefix availability at arrival/dispatch",
+    "hidden jitter completion arithmetic",
+    "producer activity/forecast/prefix",
+    "wait and timeout rules",
+    "all development/primary metrics",
+    "development cap selection",
+    "primary combined success rule",
+    "protocol/code/selection freezes"
+  ],
+  "limits": [
+    "Does not independently recount secondary-scenario metrics or bootstrap intervals.",
+    "Independent event replay is tested on small exact/random traces; full-record checks recount saved accounting rather than repeat a second whole production replay."
+  ]
+}

@@ -1,0 +1,163 @@
+{
+  "scope": "CPU delayed-prefix visibility model on real anonymous trace metadata; not GPU/system performance",
+  "primary_scenario": {
+    "trace": "toolagent",
+    "rate": 100,
+    "resolve_ms_per_1000": 500,
+    "seed": 42,
+    "deadline_ms": 5000
+  },
+  "selected_caps_ms": {
+    "fixed": 800,
+    "forecast": 800,
+    "deadline": 800
+  },
+  "primary": {
+    "immediate": {
+      "requests": 16526,
+      "computed_tokens": 67790705,
+      "input_tokens": 137345393,
+      "deadline_misses": 1951,
+      "miss_rate": 0.11805639598208884,
+      "waited": 0,
+      "timeouts": 0,
+      "mean_wait_ms": 0.0,
+      "mean_latency_ms": 2450.366740288031,
+      "p50_latency_ms": 407.5,
+      "p95_latency_ms": 11762.0,
+      "p99_latency_ms": 32308.0
+    },
+    "complete": {
+      "requests": 16526,
+      "computed_tokens": 59210609,
+      "input_tokens": 137345393,
+      "deadline_misses": 1920,
+      "miss_rate": 0.11618056395982089,
+      "waited": 613,
+      "timeouts": 0,
+      "mean_wait_ms": 273.51677161544876,
+      "mean_latency_ms": 2411.241614287602,
+      "p50_latency_ms": 408.0,
+      "p95_latency_ms": 11473.999999999996,
+      "p99_latency_ms": 31363.750000000004
+    },
+    "fixed": {
+      "requests": 16526,
+      "computed_tokens": 67125105,
+      "input_tokens": 137345393,
+      "deadline_misses": 1941,
+      "miss_rate": 0.11745128887813143,
+      "waited": 611,
+      "timeouts": 498,
+      "mean_wait_ms": 26.641626172532785,
+      "mean_latency_ms": 2452.8970267534355,
+      "p50_latency_ms": 408.5,
+      "p95_latency_ms": 11760.5,
+      "p99_latency_ms": 32441.750000000004
+    },
+    "forecast": {
+      "requests": 16526,
+      "computed_tokens": 67385713,
+      "input_tokens": 137345393,
+      "deadline_misses": 1946,
+      "miss_rate": 0.11775384243011013,
+      "waited": 202,
+      "timeouts": 133,
+      "mean_wait_ms": 7.794901264518885,
+      "mean_latency_ms": 2445.2733443239404,
+      "p50_latency_ms": 407.0,
+      "p95_latency_ms": 11753.6875,
+      "p99_latency_ms": 32263.499999999993
+    },
+    "deadline": {
+      "requests": 16526,
+      "computed_tokens": 67432305,
+      "input_tokens": 137345393,
+      "deadline_misses": 1945,
+      "miss_rate": 0.11769333171971438,
+      "waited": 155,
+      "timeouts": 97,
+      "mean_wait_ms": 5.797182034795227,
+      "mean_latency_ms": 2444.909898360585,
+      "p50_latency_ms": 407.0,
+      "p95_latency_ms": 11753.6875,
+      "p99_latency_ms": 32263.499999999993
+    }
+  },
+  "control_savings_tokens": 404992,
+  "extension_savings_tokens": 358400,
+  "retained_savings_ratio": 0.8849557522123894,
+  "success_conditions": {
+    "miss_reduction_1pp": false,
+    "retained_savings_95_percent": false,
+    "p95_within_105_percent": true
+  },
+  "primary_success": false,
+  "conditional_bootstrap": [
+    {
+      "block_seconds": 2,
+      "blocks": 83,
+      "draws": 1000,
+      "undefined_draws": 0,
+      "intervals": {
+        "miss_rate_delta": [
+          -0.0002444782439109839,
+          0.00012280599456701628
+        ],
+        "mean_work_delta": [
+          -0.06093969743455437,
+          6.364362047066027
+        ],
+        "p95_latency_delta_ms": [
+          -62.56124999995509,
+          56.46624999998752
+        ]
+      },
+      "scope": "Conditional descriptive resampling of saved event outcomes; dependencies can cross blocks. No production independence or significance claim."
+    },
+    {
+      "block_seconds": 5,
+      "blocks": 34,
+      "draws": 1000,
+      "undefined_draws": 0,
+      "intervals": {
+        "miss_rate_delta": [
+          -0.00029379193615672935,
+          0.0001267953907365508
+        ],
+        "mean_work_delta": [
+          -0.0978610522351403,
+          6.35239895687548
+        ],
+        "p95_latency_delta_ms": [
+          -58.61875000001273,
+          51.37937499992706
+        ]
+      },
+      "scope": "Conditional descriptive resampling of saved event outcomes; dependencies can cross blocks. No production independence or significance claim."
+    },
+    {
+      "block_seconds": 10,
+      "blocks": 17,
+      "draws": 1000,
+      "undefined_draws": 0,
+      "intervals": {
+        "miss_rate_delta": [
+          -0.0002515325383046027,
+          0.0001251788300208636
+        ],
+        "mean_work_delta": [
+          -0.2866039750813332,
+          6.000883395313883
+        ],
+        "p95_latency_delta_ms": [
+          -44.135000000026864,
+          59.78124999999988
+        ]
+      },
+      "scope": "Conditional descriptive resampling of saved event outcomes; dependencies can cross blocks. No production independence or significance claim."
+    }
+  ],
+  "selection_sha256": "dcea463dd59467b037de929f5f9e1affacc7020639ad45cc4a6aa2eada303df7",
+  "source_manifest_sha256": "3be53823ea456fcdd32c63dd6d30b5dc9f16a0f78eb12642177002bf443ad59b"
+}

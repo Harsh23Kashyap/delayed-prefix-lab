@@ -6,3 +6,5 @@ website/qa/
 website/dist/
 sources/mooncake/
 sources/sglang/
+
+sources/sglang-tree.json
