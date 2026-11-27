@@ -61,6 +61,55 @@
     "Reduced-motion/hidden/offscreen behavior implemented and code-reviewed; OS preference was not changed during this native session."
   ],
   "performance": {
-    "status": "not_measured_yet"
+    "status": "observed",
+    "source": "Official PageSpeed Insights UI via CUA",
+    "report_url": "https://pagespeed.web.dev/analysis/https-harsh23kashyap-github-io-delayed-prefix-lab/cv4k71vhml7cbb3wpikxaq",
+    "captured_at": "2026-11-28 04:33 IST",
+    "lighthouse": "13.6.0",
+    "tested_commit": "822dc9b30217209c7d41dea866910d954541e080",
+    "mobile": {
+      "performance": 98,
+      "accessibility": 100,
+      "best_practices": 100,
+      "seo": 100,
+      "FCP_ms": 991,
+      "LCP_ms": 991,
+      "TBT_ms": 0,
+      "CLS": 0,
+      "SI_ms": 4070
+    },
+    "desktop": {
+      "performance": 100,
+      "accessibility": 100,
+      "best_practices": 100,
+      "seo": 100,
+      "FCP_ms": 280,
+      "LCP_ms": 280,
+      "TBT_ms": 0,
+      "CLS": 0,
+      "SI_ms": 399
+    },
+    "metric_precision": "Exact milliseconds from report calculator links; rounded UI shows1.0s/.3s and4.1s/.4s.",
+    "field_data_available": false,
+    "remaining_cache_advisory_KiB": 103,
+    "limits": "One dated initial-load lab run; host-controlled cache lifetimes, no field guarantee."
+  },
+  "measured_implementation_commit": "822dc9b30217209c7d41dea866910d954541e080",
+  "implementation_ci_run": 46080071604,
+  "hosted_smoke": {
+    "url": "https://harsh23kashyap.github.io/delayed-prefix-lab/",
+    "http_status": 200,
+    "html_matches_local_build": true,
+    "phone_document_width": 390,
+    "changed_queue": 3,
+    "observed_regression_index": 15704,
+    "work_tokens": 29213,
+    "logical_latency_ms": 7303.25
+  },
+  "asset_sha256": {
+    "website/app.js": "5cce0f0af80168941d8a0b6fb30bcef3c3733aa70d8712d462937667f21775b2",
+    "website/template.html": "5eddaaa093d32ea3c901a1f451442a5e440f1bd34d925590923db57bba07c32c",
+    "website/style.css": "4fb8508b40648602680c50bcc20c5a44c40ada4e10900db83767776fa267c324",
+    "results/summary.json": "b9a85593229f4c134f823d487d26a713ddc0bc56715ce140623982753eb61ffe"
   }
 }
