@@ -1,0 +1,65 @@
+{
+  "checked_at": "2026-11-28",
+  "research": {
+    "tests": 11,
+    "independent_saved_records": 238434,
+    "primary_success": false
+  },
+  "browser": "CUA native in-app browser",
+  "viewports": [
+    1440,
+    768,
+    390
+  ],
+  "phone_200_percent": {
+    "document_width": 390,
+    "viewport_width": 390,
+    "all_nine_disclosures_open": true,
+    "keyboard_focusable_table_regions": 5,
+    "source_back_right": 230.3828125
+  },
+  "axe": {
+    "version": "4.10.3",
+    "dark": {
+      "violations": 0,
+      "passes": 42,
+      "incomplete_contrast_nodes": 238
+    },
+    "light": {
+      "violations": 0,
+      "passes": 42,
+      "incomplete_contrast_nodes": 238
+    },
+    "source": {
+      "violations": 0,
+      "passes": 20,
+      "incomplete": 0
+    },
+    "exclusions": []
+  },
+  "manual_contrast": "Named text/panel/chart/control token pairs computed in contrast.json; not a pixel-by-pixel validation of238SVG nodes.",
+  "controls": [
+    "all5primarypolicies",
+    "all4casequeues",
+    "all3miss-change cases available incl regression15704",
+    "search zero/Reset recovery",
+    "finitePlay,actual-eventNext,Restart",
+    "all3authoredillustrationpolicies and slider endpoints",
+    "all3secondarytraces,9settings each",
+    "all9disclosures and exacttables",
+    "both themes and motion toggle",
+    "sourceStyles ownCSS,temporaryApply,Cancelrollback",
+    "native modalTabstaysinside source",
+    "exportdownload readback request7089/policydeadline/work15235"
+  ],
+  "console_warnings_or_errors": [],
+  "native_spoken_screen_reader_tested": false,
+  "limits": [
+    "No spoken VoiceOver session, native print or full inherited formatting-command matrix.",
+    "CSS/SVG token contrast does not establish every anti-aliased pixel.",
+    "Reduced-motion/hidden/offscreen behavior implemented and code-reviewed; OS preference was not changed during this native session."
+  ],
+  "performance": {
+    "status": "not_measured_yet"
+  }
+}

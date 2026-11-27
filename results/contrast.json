@@ -1,0 +1,150 @@
+{
+  "dark": [
+    {
+      "foreground": "ink",
+      "background": "ground",
+      "ratio": 13.842,
+      "minimum": 4.5
+    },
+    {
+      "foreground": "ink",
+      "background": "surface",
+      "ratio": 12.047,
+      "minimum": 4.5
+    },
+    {
+      "foreground": "ink",
+      "background": "raised",
+      "ratio": 10.065,
+      "minimum": 4.5
+    },
+    {
+      "foreground": "muted",
+      "background": "ground",
+      "ratio": 8.967,
+      "minimum": 4.5
+    },
+    {
+      "foreground": "muted",
+      "background": "surface",
+      "ratio": 7.804,
+      "minimum": 4.5
+    },
+    {
+      "foreground": "muted",
+      "background": "raised",
+      "ratio": 6.52,
+      "minimum": 4.5
+    },
+    {
+      "foreground": "accent_ink",
+      "background": "accent",
+      "ratio": 8.322,
+      "minimum": 4.5
+    },
+    {
+      "foreground": "control",
+      "background": "ground",
+      "ratio": 4.764,
+      "minimum": 3
+    },
+    {
+      "foreground": "control",
+      "background": "surface",
+      "ratio": 4.146,
+      "minimum": 3
+    },
+    {
+      "foreground": "accent",
+      "background": "ground",
+      "ratio": 9.002,
+      "minimum": 3
+    },
+    {
+      "foreground": "wait",
+      "background": "surface",
+      "ratio": 4.649,
+      "minimum": 3
+    },
+    {
+      "foreground": "rose",
+      "background": "surface",
+      "ratio": 7.874,
+      "minimum": 3
+    }
+  ],
+  "light": [
+    {
+      "foreground": "ink",
+      "background": "ground",
+      "ratio": 13.061,
+      "minimum": 4.5
+    },
+    {
+      "foreground": "ink",
+      "background": "surface",
+      "ratio": 14.185,
+      "minimum": 4.5
+    },
+    {
+      "foreground": "ink",
+      "background": "raised",
+      "ratio": 11.568,
+      "minimum": 4.5
+    },
+    {
+      "foreground": "muted",
+      "background": "ground",
+      "ratio": 5.984,
+      "minimum": 4.5
+    },
+    {
+      "foreground": "muted",
+      "background": "surface",
+      "ratio": 6.499,
+      "minimum": 4.5
+    },
+    {
+      "foreground": "muted",
+      "background": "raised",
+      "ratio": 5.3,
+      "minimum": 4.5
+    },
+    {
+      "foreground": "accent_ink",
+      "background": "accent",
+      "ratio": 7.21,
+      "minimum": 4.5
+    },
+    {
+      "foreground": "control",
+      "background": "ground",
+      "ratio": 4.066,
+      "minimum": 3
+    },
+    {
+      "foreground": "control",
+      "background": "surface",
+      "ratio": 4.416,
+      "minimum": 3
+    },
+    {
+      "foreground": "accent",
+      "background": "ground",
+      "ratio": 6.894,
+      "minimum": 3
+    },
+    {
+      "foreground": "wait",
+      "background": "surface",
+      "ratio": 4.824,
+      "minimum": 3
+    },
+    {
+      "foreground": "rose",
+      "background": "surface",
+      "ratio": 7.303,
+      "minimum": 3
+    }
+  ]
+}

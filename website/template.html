@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="A trace-driven study of delayed prefix caching, a deadline-aware extension that missed its target, and an interactive request replay."
+    />
+    <title>Delayed Prefix Lab · Harsh Kashyap</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="fonts/public-sans/public-sans-normal-100-900-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="fonts/big-shoulders/big-shoulders-normal-100-900-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <style id="ui-page-styles">
+      /* STYLES */
+    </style>
+    <script src="data.js?v=DATA_VERSION" defer></script>
+    <script src="app.js?v=APP_VERSION" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#desk">Skip to request replay</a>
+    <main id="ui-content">
+      <header class="wrap header">
+        <a class="brand" href="#top"
+          ><svg viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M4 6h12v8H4zm12 12h12v8H16zM10 14v8h6m6-4V10h-6" /></svg
+          >Delayed Prefix Lab</a
+        >
+        <nav aria-label="Main">
+          <a href="#desk">Request replay</a><a href="#results">Results</a
+          ><a href="#evidence">Evidence</a>
+        </nav>
+        <div class="header-tools">
+          <button id="motion" aria-pressed="false">Pause motion</button
+          ><button id="theme">Light theme</button>
+        </div>
+      </header>
+      <section class="wrap hero" id="top" aria-labelledby="headline">
+        <div class="hero-copy">
+          <p class="eyebrow">A trace-driven scheduling experiment</p>
+          <h1 id="headline">Give a prefix <br />time to finish.</h1>
+          <p class="lede">
+            Two requests need the same context. Computing it twice costs work.
+            Waiting costs time. Where should the scheduler draw the line?
+          </p>
+          <a href="#desk" class="primary"
+            >Replay a saved request <span aria-hidden="true">↗</span></a
+          >
+          <p class="credit">
+            A local study by Harsh Kashyap, following
+            <a
+              href="https://www.usenix.org/conference/osdi26/presentation/xie-zhiqiang"
+              >Strata</a
+            >. Real anonymous arrivals; explicit simulated service times.
+          </p>
+        </div>
+        <figure class="hero-instrument">
+          <div class="figure-top">
+            <span>One prefix, two paths</span
+            ><button id="hero-replay" aria-label="Replay prefix illustration">
+              Replay <span aria-hidden="true">↻</span>
+            </button>
+          </div>
+          <svg
+            viewBox="0 0 600 390"
+            role="img"
+            aria-label="A first request computes a prefix. A second can compute the same prefix or wait and reuse it."
+          >
+            <path
+              class="wire"
+              d="M60 100h470M60 220h470M350 100v120M350 220v90h180"
+            />
+            <text x="32" y="62">First request</text>
+            <text x="32" y="183">Second request</text>
+            <g class="packet packet-a">
+              <rect x="70" y="80" width="120" height="40" rx="8" />
+              <text x="130" y="106" text-anchor="middle">Compute</text>
+            </g>
+            <g class="packet packet-b">
+              <rect x="70" y="200" width="120" height="40" rx="8" />
+              <text x="130" y="226" text-anchor="middle">Wait</text>
+            </g>
+            <g class="cache-blocks">
+              <rect x="325" y="70" width="60" height="60" rx="8" />
+              <path d="M343 85v30m12-30v30m12-30v30" />
+            </g>
+            <text class="quiet" x="295" y="156">Prefix becomes ready</text>
+            <g class="reuse-mark">
+              <rect x="420" y="200" width="110" height="40" rx="8" />
+              <text x="475" y="226" text-anchor="middle">Reuse</text>
+              <text class="quiet" x="420" y="345">Or time out</text>
+            </g>
+            <circle class="signal" cx="350" cy="220" r="7" />
+          </svg>
+          <figcaption>
+            A mechanism illustration. The measured request timelines below come
+            from the frozen replay.
+          </figcaption>
+        </figure>
+      </section>
+      <section class="wrap finding-strip" aria-label="Primary conclusion">
+        <p>
+          <span class="eyebrow">The extension missed its target</span
+          ><strong>One fewer late request.<br />Too much reuse lost.</strong>
+        </p>
+        <p>
+          The deadline rule kept <b>88.5%</b> of the control’s compute savings;
+          the target was at least 95%. The small change in misses also fell
+          short. <a href="#results">See the whole comparison →</a>
+        </p>
+      </section>
+      <section class="wrap section" id="desk" aria-labelledby="desk-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Application / saved event replay</p>
+            <h2 id="desk-title">Watch the waiting happen.</h2>
+          </div>
+          <p>
+            Select the same request under five policies. Each policy ran the
+            complete trace and built its own cache state.
+          </p>
+        </div>
+        <div id="data-status" role="status">
+          Loading the saved request records…
+        </div>
+        <div id="app" hidden>
+          <div
+            class="policy-controls"
+            role="group"
+            aria-label="Scheduling policy"
+          >
+            <!-- POLICIES -->
+          </div>
+          <div class="desk-grid">
+            <aside role="region" aria-label="Saved request selection">
+              <label for="search">Find an original request ID</label
+              ><input
+                id="search"
+                type="search"
+                inputmode="numeric"
+                placeholder="For example, 12480"
+              />
+              <div
+                class="queue-controls"
+                role="group"
+                aria-label="Request queue"
+              >
+                <button data-queue="all" aria-pressed="true">All saved</button
+                ><button data-queue="changed" aria-pressed="false">
+                  Miss changed</button
+                ><button data-queue="work" aria-pressed="false">
+                  Work changed</button
+                ><button data-queue="timeout" aria-pressed="false">
+                  Timeouts
+                </button>
+              </div>
+              <div class="queue-head">
+                <p id="case-count" role="status"></p>
+                <button id="reset-search">Reset</button>
+              </div>
+              <div
+                id="case-list"
+                role="group"
+                aria-label="Saved requests"
+              ></div>
+              <a href="#selected-case" class="skip-selection"
+                >Skip to timeline ↓</a
+              >
+            </aside>
+            <article
+              id="selected-case"
+              aria-labelledby="case-title"
+              tabindex="-1"
+            >
+              <div class="case-top">
+                <div>
+                  <p class="eyebrow" id="case-meta"></p>
+                  <h3 id="case-title"></h3>
+                </div>
+                <button id="export">Export this request</button>
+              </div>
+              <div id="case-readout" class="readout"></div>
+              <div class="play-controls">
+                <button id="play">Play timeline</button
+                ><button id="step">Next event</button
+                ><button id="restart">Restart</button
+                ><span id="play-status" role="status">Ready</span>
+              </div>
+              <div
+                class="plot-scroll"
+                role="region"
+                aria-label="Five policy timelines; scroll horizontally if needed"
+                tabindex="0"
+              >
+                <svg
+                  id="timeline"
+                  viewBox="0 0 850 370"
+                  role="img"
+                  aria-label="Saved request wait and compute time under five policies; exact values below"
+                ></svg>
+              </div>
+              <p class="chart-note">
+                <span class="swatch wait"></span>Waiting
+                <span class="swatch compute"></span>Computing
+                <span class="swatch deadline"></span>5,000ms logical deadline.
+                Time begins at this request’s arrival.
+              </p>
+              <p id="case-explanation"></p>
+              <details>
+                <summary>Exact saved times and producer evidence</summary>
+                <div
+                  class="table-scroll"
+                  role="region"
+                  aria-label="Request times table; scroll horizontally if needed"
+                  tabindex="0"
+                >
+                  <table>
+                    <caption>
+                      Primary request comparison; all times are modeled
+                      milliseconds
+                    </caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Policy</th>
+                        <th scope="col">Wait</th>
+                        <th scope="col">Work tokens</th>
+                        <th scope="col">Logical latency</th>
+                        <th scope="col">Deadline</th>
+                      </tr>
+                    </thead>
+                    <tbody id="case-table"></tbody>
+                  </table>
+                </div>
+                <pre id="case-json"></pre>
+              </details>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section
+        class="wrap section whatif"
+        id="illustration"
+        aria-labelledby="whatif-title"
+      >
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">
+              Separate illustration / authored two-request case
+            </p>
+            <h2 id="whatif-title">Try the tradeoff yourself.</h2>
+          </div>
+          <p>
+            These controls change a tiny arithmetic example, not the measured
+            results. One producer, one shared prefix, a fixed 512-token suffix
+            and nominal service without jitter.
+          </p>
+        </div>
+        <div class="whatif-grid">
+          <div class="knobs">
+            <label for="shared"
+              >Shared prefix <output id="shared-label"></output></label
+            ><input
+              id="shared"
+              type="range"
+              min="512"
+              max="16384"
+              step="512"
+              value="4096"
+            /><label for="arrival"
+              >Second request arrives after
+              <output id="arrival-label"></output></label
+            ><input
+              id="arrival"
+              type="range"
+              min="0"
+              max="5000"
+              step="50"
+              value="500"
+            /><label for="cap"
+              >Maximum wait (capped policy)
+              <output id="cap-label"></output></label
+            ><input
+              id="cap"
+              type="range"
+              min="0"
+              max="2000"
+              step="50"
+              value="800"
+            />
+            <div
+              class="queue-controls"
+              role="group"
+              aria-label="Illustration policy"
+            >
+              <button data-demo="immediate" aria-pressed="false">
+                Compute now</button
+              ><button data-demo="fixed" aria-pressed="true">Capped wait</button
+              ><button data-demo="complete" aria-pressed="false">
+                Wait-complete
+              </button>
+            </div>
+          </div>
+          <figure>
+            <div id="demo-readout" class="demo-readout" role="status"></div>
+            <div
+              class="plot-scroll"
+              role="region"
+              aria-label="Illustration timeline; scroll horizontally if needed"
+              tabindex="0"
+            >
+              <svg
+                id="demo-svg"
+                viewBox="0 0 700 200"
+                role="img"
+                aria-label="Authored two-request arithmetic illustration"
+              ></svg>
+            </div>
+            <figcaption id="demo-caption"></figcaption>
+          </figure>
+        </div>
+      </section>
+      <section
+        class="wrap section"
+        id="results"
+        aria-labelledby="results-title"
+      >
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Untouched test / 16,526 requests</p>
+            <h2 id="results-title">Did waiting earn its work?</h2>
+          </div>
+          <p>
+            The deadline-aware extension is compared with a fixed cap that sees
+            the same forecast. Both miss-rate reduction and retained savings
+            failed their frozen targets.
+          </p>
+        </div>
+        <div class="result-layout">
+          <figure>
+            <h3>Every policy, with its cost</h3>
+            <div
+              class="plot-scroll"
+              role="region"
+              aria-label="Policy work comparison"
+              tabindex="0"
+            >
+              <!-- ENDPOINT_CHART -->
+            </div>
+            <figcaption>
+              Computed tokens across the complete primary test window. All jobs
+              can overlap in this component model; token savings are not
+              measured throughput.
+            </figcaption>
+          </figure>
+          <div class="target-list">
+            <h3>The three conditions</h3>
+            <p>
+              <strong>0.006 pp</strong> fewer deadline misses
+              <span>Required: at least 1 pp · missed</span>
+            </p>
+            <p>
+              <strong>88.5%</strong> of control savings retained
+              <span>Required: at least 95% · missed</span>
+            </p>
+            <p>
+              <strong>1.000×</strong> control p95 latency
+              <span>Required: no more than 1.05× · passed</span>
+            </p>
+            <details>
+              <summary>All primary counts and timings</summary>
+              <div
+                class="table-scroll"
+                role="region"
+                aria-label="Primary metrics table; scroll horizontally if needed"
+                tabindex="0"
+              >
+                <!-- PRIMARY_TABLE -->
+              </div>
+            </details>
+          </div>
+        </div>
+        <div class="two-plots">
+          <figure>
+            <h3>How long do requests wait?</h3>
+            <div
+              class="plot-scroll"
+              role="region"
+              aria-label="Waiting distribution"
+              tabindex="0"
+            >
+              <!-- WAIT_CHART -->
+            </div>
+            <figcaption>
+              Request counts by added-wait bin. The zero-wait majority is
+              reported in the exact table.
+            </figcaption>
+            <details>
+              <summary>Waiting counts as a table</summary>
+              <div
+                class="table-scroll"
+                role="region"
+                aria-label="Waiting counts table; scroll horizontally if needed"
+                tabindex="0"
+              >
+                <!-- WAIT_TABLE -->
+              </div>
+            </details>
+          </figure>
+          <figure>
+            <h3>The small miss difference is uncertain</h3>
+            <div
+              class="plot-scroll"
+              role="region"
+              aria-label="Conditional block intervals"
+              tabindex="0"
+            >
+              <!-- INTERVAL_CHART -->
+            </div>
+            <figcaption>
+              Extension minus control, in percentage points. Conditional
+              resampling of saved outcomes; dependencies can cross blocks. Every
+              interval includes zero.
+            </figcaption>
+            <details>
+              <summary>Intervals and assumptions</summary>
+              <div
+                class="table-scroll"
+                role="region"
+                aria-label="Conditional intervals table; scroll horizontally if needed"
+                tabindex="0"
+              >
+                <!-- INTERVAL_TABLE -->
+              </div>
+              <p>
+                Two-second blocks are primary. Five- and ten-second widths were
+                prespecified sensitivities. There are 1,000 paired draws per
+                width and no undefined draws. This does not establish production
+                uncertainty or independence.
+              </p>
+            </details>
+          </figure>
+        </div>
+        <div class="scenario-head">
+          <div>
+            <h3>Change the scenario, keep the parameters.</h3>
+            <p>Secondary scenarios use the same development-selected caps.</p>
+          </div>
+          <div class="queue-controls" role="group" aria-label="Secondary trace">
+            <button data-trace="toolagent" aria-pressed="true">
+              Tool-Agent</button
+            ><button data-trace="conversation" aria-pressed="false">
+              Conversation</button
+            ><button data-trace="synthetic" aria-pressed="false">
+              Synthetic
+            </button>
+          </div>
+        </div>
+        <figure>
+          <div
+            class="plot-scroll"
+            role="region"
+            aria-label="Secondary computed-work difference matrix"
+            tabindex="0"
+          >
+            <svg
+              id="scenario-chart"
+              viewBox="0 0 850 340"
+              role="img"
+              aria-label="Secondary deadline-aware minus forecast work; exact values in the table"
+            ></svg>
+          </div>
+          <figcaption id="scenario-caption"></figcaption>
+        </figure>
+        <details>
+          <summary>Every secondary operating point</summary>
+          <div
+            class="table-scroll"
+            role="region"
+            aria-label="Secondary scenario table; scroll horizontally if needed"
+            tabindex="0"
+            id="scenario-table"
+          ></div>
+        </details>
+      </section>
+      <section
+        class="wrap section evidence"
+        id="evidence"
+        aria-labelledby="evidence-title"
+      >
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Reproduce and inspect</p>
+            <h2 id="evidence-title">
+              A narrow model.<br />Its assumptions in view.
+            </h2>
+          </div>
+          <p>
+            Strata already implements shared-prefix deferral. This independently
+            written study tests one deadline heuristic, motivated by its
+            discussion of SLO-aware scheduling.
+          </p>
+        </div>
+        <div class="method-grid">
+          <div>
+            <h3>What actually ran</h3>
+            <p>
+              23,608 real Tool-Agent arrivals, split chronologically into 7,082
+              development and 16,526 test requests. Three complete traces were
+              parsed. Eleven tests pass; an independent validator recounts
+              238,434 development and primary records.
+            </p>
+            <a
+              class="primary"
+              href="https://github.com/Harsh23Kashyap/delayed-prefix-lab"
+              >Code, protocol and saved outputs ↗</a
+            >
+          </div>
+          <div>
+            <details open>
+              <summary>What is simulated?</summary>
+              <p>
+                Unlimited cache and overlapping compute jobs isolate delayed
+                prefix visibility. Full 512-token blocks become reusable when a
+                producer finishes. Hidden request-specific multipliers change
+                nominal service duration. There is no finite worker queue,
+                eviction, GPU batch, decode or calibrated hardware model.
+              </p>
+            </details>
+            <details>
+              <summary>How were parameters selected?</summary>
+              <p>
+                Each policy selected its cap on development under the same
+                miss-rate allowance. Caps and code were hashed before test.
+                Deadline-aware and its primary control see the same nominal
+                producer forecast; neither sees a future completion or arrival.
+              </p>
+            </details>
+            <details>
+              <summary>What did validation check?</summary>
+              <p>
+                Exact hand fixtures and a separate list-based oracle check event
+                behavior. The full independent recount checks prefix
+                availability, producer activity, work, waits, timeouts,
+                hidden-jitter arithmetic, every development/primary metric,
+                selection and freeze hashes. Secondary metrics and interval
+                calculations were not independently recounted.
+              </p>
+            </details>
+            <details>
+              <summary>What would be useful next?</summary>
+              <p>
+                A finite-resource model calibrated against a real serving
+                system, followed by a new frozen traffic evaluation. This study
+                offers no production throughput, TTFT or safety guarantee.
+              </p>
+            </details>
+          </div>
+        </div>
+        <div class="download-links">
+          <a href="downloads/PROTOCOL.md">Frozen protocol ↓</a
+          ><a href="downloads/FINDINGS.md">Findings and limits ↓</a
+          ><a href="downloads/summary.json">Exact results ↓</a
+          ><a href="downloads/validation.json">Independent checks ↓</a
+          ><a href="downloads/source.zip">Own source bundle ↓</a
+          ><a
+            href="https://github.com/kvcache-ai/Mooncake/tree/6fa7713ca08891c261babb20f000675a86277730/FAST25-release"
+            >Original trace release ↗</a
+          >
+        </div>
+      </section>
+      <footer class="wrap">
+        <p>
+          Harsh Kashyap · Independent research implementation<br />Built with
+          Codex assistance. No Stanford, NVIDIA or source-author endorsement.
+        </p>
+        <a
+          href="mailto:harsh.kashyap2001@gmail.com?subject=Delayed%20Prefix%20Lab"
+          >Discuss a bounded systems task ↗</a
+        >
+      </footer>
+    </main>
+    <!-- EDITOR -->
+  </body>
+</html>
