@@ -21,6 +21,7 @@ Overall 20/24. The score is an editorial assessment; automatic accessibility res
 - Named 25 formatting controls from their visible tooltips. Source styling uses ui-page-styles; applying a temporary outline changes the app and Cancel restores it. Back stays reachable at 200%.
 - Replaced arbitrary third-of-timeline stepping with the next actual saved wait/completion event. Wait cap is disabled when the illustration policy does not use it.
 - Preserved readable unselected chart labels rather than dimming all text. Actual body/chart/control token pairs pass their declared thresholds in results/contrast.json.
+- Playback announcements occur at state/event boundaries. The visual frame clock is aria-hidden, preventing repeated live-region updates during animation. Zero-work requests no longer receive an artificial minimum-width compute bar.
 - Finite animations use transform/opacity or one isolated SVG cursor, stop on completion and pause when hidden/offscreen. No continuous layout measurement or scroll polling. Native OS reduced-motion settings were not changed for the test.
 
 ## Observed QA

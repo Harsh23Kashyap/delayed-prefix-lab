@@ -44,6 +44,8 @@
 
   function pause() {
     cancelAnimationFrame(frame);
+    if (playing && progress < 1 && $("play-status"))
+      $("play-status").textContent = "Playback paused";
     playing = false;
     if ($("play")) $("play").textContent = "Play timeline";
   }
@@ -206,6 +208,7 @@
     addCopy();
     timeline();
     $("play-status").textContent = "At arrival";
+    $("play-time").textContent = "0ms";
   }
   function duration() {
     return (
@@ -224,17 +227,20 @@
     cursor(
       (stops.find((t) => t > progress * duration() + 0.000001) ?? duration()) /
         duration(),
+      true,
     );
   }
-  function cursor(value) {
+  function cursor(value, announce = false) {
     progress = Math.max(0, Math.min(1, value));
     const node = $("time-cursor");
     if (node)
       node.setAttribute("transform", `translate(${150 + 650 * progress},0)`);
-    $("play-status").textContent =
-      progress >= 1
-        ? "Replay complete"
-        : `At +${fmt(progress * duration(), 1)}ms`;
+    $("play-time").textContent = `+${fmt(progress * duration(), 1)}ms`;
+    if (announce || progress >= 1)
+      $("play-status").textContent =
+        progress >= 1
+          ? "Replay complete"
+          : `At next event, +${fmt(progress * duration(), 1)}ms`;
   }
   function play() {
     if (playing) {
@@ -242,13 +248,14 @@
       return;
     }
     if (!motion || reduced.matches) {
-      cursor(1);
+      cursor(1, true);
       return;
     }
     if (progress >= 1) progress = 0;
     started = performance.now() - progress * 4200;
     playing = true;
     $("play").textContent = "Pause timeline";
+    $("play-status").textContent = "Playing saved timeline";
     const tick = (now) => {
       if (!playing) return;
       cursor((now - started) / 4200);
@@ -464,7 +471,7 @@
       nextEvent();
     } else if (b.id === "restart") {
       pause();
-      cursor(0);
+      cursor(0, true);
     } else if (b.id === "export") download();
     else if (b.id === "hero-replay") scene();
     else if (b.id === "motion") {

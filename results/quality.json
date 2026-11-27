@@ -50,7 +50,8 @@
     "both themes and motion toggle",
     "sourceStyles ownCSS,temporaryApply,Cancelrollback",
     "native modalTabstaysinside source",
-    "exportdownload readback request7089/policydeadline/work15235"
+    "exportdownload readback request7089/policydeadline/work15235",
+    "Playback live region announces start/pause/event/completion; frame clock is aria-hidden rather than announced60times/second."
   ],
   "console_warnings_or_errors": [],
   "native_spoken_screen_reader_tested": false,
