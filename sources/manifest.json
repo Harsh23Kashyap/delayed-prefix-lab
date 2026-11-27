@@ -1,0 +1,25 @@
+{
+  "checked_at": "2026-11-28",
+  "paper": {
+    "url": "https://www.usenix.org/system/files/osdi26-xie-zhiqiang.pdf",
+    "sha256": "c8e0f2148aada4f18d7dbb2f54dca35a1e8a782375d3dc4786a5dc66e13f1b77",
+    "pages": 17,
+    "cover_pages": 1,
+    "paper_pages": 16
+  },
+  "reading": {
+    "text_lines": 1120,
+    "read_ranges_inclusive": [
+      [
+        1,
+        1120
+      ]
+    ],
+    "complete": true,
+    "figures_viewed": [
+      "PDFpage8/Algorithm1",
+      "PDFpage13/Figures12-15"
+    ]
+  },
+  "scope": "Full central paper read through EOF. Source/trace verification underway; no frozen experiment or measured scheduler result yet."
+}

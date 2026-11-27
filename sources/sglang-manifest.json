@@ -1,0 +1,42 @@
+{
+  "repository": "sgl-project/sglang",
+  "revision": "250497026598d2e40312c5e875cc336d25414e9a",
+  "files": [
+    {
+      "path": "LICENSE",
+      "local": "sources/sglang/LICENSE",
+      "bytes": 11346,
+      "sha256": "1495e1e757ef4d0925a2350563cf5754bb23c51701a8ec4fb3c5cdcbedae6747"
+    },
+    {
+      "path": "README.md",
+      "local": "sources/sglang/README.md",
+      "bytes": 9358,
+      "sha256": "8aebfb101fa473f3842483d03c14b140c546c39ae2af464c0cd49d14b22be90f"
+    },
+    {
+      "path": "python/sglang/srt/managers/cache_controller.py",
+      "local": "sources/sglang/python--sglang--srt--managers--cache_controller.py",
+      "bytes": 73053,
+      "sha256": "44b57300426c0c9f15045ff47e32b846b65a5c1e113ba3d5322617e3d1e9cb07"
+    },
+    {
+      "path": "python/sglang/srt/managers/schedule_policy.py",
+      "local": "sources/sglang/python--sglang--srt--managers--schedule_policy.py",
+      "bytes": 109876,
+      "sha256": "a94c0068be304688b873465873931cb238a2e2f72f58644b39a2794b5295f5d5"
+    }
+  ],
+  "additional_read_to_eof": [
+    "sources/sglang/tools--sglang-simulator--README.md",
+    "sources/sglang/tools--sglang-simulator--examples--README.md",
+    "sources/sglang/tools--sglang-simulator--pyproject.toml"
+  ],
+  "focused_semantic_read": {
+    "schedule_policy.py": [
+      589,
+      653
+    ]
+  },
+  "exclusions": "Full cache_controller.py and schedule_policy.py were acquired but not read to EOF; they are not claimed as complete coverage."
+}
