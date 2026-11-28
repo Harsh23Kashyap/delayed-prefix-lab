@@ -694,16 +694,19 @@ footer {
 }
 .skip {
   position: fixed;
-  top: -100px;
+  top: 16px;
   left: 16px;
   background: var(--accent);
   color: var(--accent-ink);
   z-index: 99999;
   padding: 16px;
+
+  max-width: calc(100% - 32px);
+  transform: translateY(calc(-100% - 32px));
 }
 .skip:focus {
   top: 16px;
-}
+ transform: none; }
 [hidden] {
   display: none !important;
 }
