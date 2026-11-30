@@ -1,0 +1,300 @@
+{
+  "baseline_head": "f31f1a92fd91ac0bd92eaddc52d81ddb45b03340",
+  "files": [
+    {
+      "path": ".github/workflows/pages.yml",
+      "bytes": 991,
+      "sha256": "b3870ef26a64c44f1095ec449d3cff3ec3d8bef6c2c2277eab45b88b5068d3aa"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 134,
+      "sha256": "531aa2caa4d9236e4f669db3ce3b062968e57843c44c6a69a04d80c7505f51dd"
+    },
+    {
+      "path": "DATA_LICENSE.txt",
+      "bytes": 11357,
+      "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd"
+    },
+    {
+      "path": "DELIVERY.md",
+      "bytes": 2139,
+      "sha256": "19ae1815e1ae897352553b030d1171c6a53c6145de40542f5564e3de12f9a10c"
+    },
+    {
+      "path": "FINDINGS.md",
+      "bytes": 4599,
+      "sha256": "b287c73d3f5654b64bd02267f3badbcc688172080202f2a22416b3dd3b7eec8c"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1070,
+      "sha256": "1569586c389171d91787d154fcc61fda7f884812ebc9854855e683850a124724"
+    },
+    {
+      "path": "PROTOCOL.md",
+      "bytes": 8046,
+      "sha256": "f1e9ae7eaf93eca99c551d2eb0773d670300d31986f7ef794d82fefcd4f8aeaf"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1980,
+      "sha256": "a3c00a8724bd17be4393ac92041db1e7e2dac15ebf4af8511973b2c361988709"
+    },
+    {
+      "path": "SOURCE_COVERAGE.md",
+      "bytes": 2044,
+      "sha256": "7a068a0529eb1910368b11297c52838cf4010590db811c8e0dd662040ff91a7e"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "bytes": 1104,
+      "sha256": "669e55639feca4b5c2e7e82d23c7491f98adeec00166a8fce892ed935044dd5f"
+    },
+    {
+      "path": "UI-SPEC.md",
+      "bytes": 1952,
+      "sha256": "a6d818efa368a05673365164c0a0ad99fa98fea6ee90ef9bad1bb746240988b0"
+    },
+    {
+      "path": "code-before-outcomes.sha256",
+      "bytes": 421,
+      "sha256": "42e13db8d7844101fa43125615047182ee2944de9016b6cf56cbfb442b80f6a3"
+    },
+    {
+      "path": "figures/conditional-intervals.svg",
+      "bytes": 1221,
+      "sha256": "615ab2c3207f971ba22b400a57749b56ed147991ee9fcbe23db1c0cf0852a3d8"
+    },
+    {
+      "path": "figures/primary-work.svg",
+      "bytes": 1542,
+      "sha256": "da05468158e796db85131a212a073560e3ecd6ee5cd238b47a6c92ed1a09b82b"
+    },
+    {
+      "path": "figures/waiting-counts.svg",
+      "bytes": 3505,
+      "sha256": "348075d9ad2f57eb3b1e07c84a70f624568853f3e6b8305056f6ac0cf8c6cc51"
+    },
+    {
+      "path": "protocol-freeze.sha256",
+      "bytes": 78,
+      "sha256": "9ef26dc6ab152b80b968de76734b7bdb2372c9fe5da26d3af976572cf419bb35"
+    },
+    {
+      "path": "pyproject.toml",
+      "bytes": 176,
+      "sha256": "bf9ff4cdff21709174d99f9d095edd70c699d2824538e87c4afbd61bf5343513"
+    },
+    {
+      "path": "results/contrast.json",
+      "bytes": 2792,
+      "sha256": "c58ee0b4a9ac76f50cd121455a5bb11e77044f715c2858f734e3a396121ad38a"
+    },
+    {
+      "path": "results/development-records.json.gz",
+      "bytes": 3691284,
+      "sha256": "d7bc761426c66f5becf58f9fd3ca38624521a4f92740a9e02651738649784e9d"
+    },
+    {
+      "path": "results/development.json",
+      "bytes": 10561,
+      "sha256": "dcea463dd59467b037de929f5f9e1affacc7020639ad45cc4a6aa2eada303df7"
+    },
+    {
+      "path": "results/display-cases.json",
+      "bytes": 395130,
+      "sha256": "c6380536133530bee0c27508f0ebe0d967786f6851e14318185235f5a5d04a82"
+    },
+    {
+      "path": "results/editor-keyboard-contrast-audit.json",
+      "bytes": 3576,
+      "sha256": "e2a73383bcbdde39a7b1e5203d2e6e68905b1ac60b417e393d073f990843e7eb"
+    },
+    {
+      "path": "results/primary-complete.jsonl.gz",
+      "bytes": 404531,
+      "sha256": "242266d6143f52160f08079e9617e1aeb5960ff04c4ace0eb477d95491a33618"
+    },
+    {
+      "path": "results/primary-deadline.jsonl.gz",
+      "bytes": 389416,
+      "sha256": "abc59667c4cedb0b14a6835417d9c7a2bade851fd6f9a975db356a02e4f3a600"
+    },
+    {
+      "path": "results/primary-fixed.jsonl.gz",
+      "bytes": 391181,
+      "sha256": "5a519129689d90623db4a708a130b9d209b2e6d7458b8ea82e25b7990c49b614"
+    },
+    {
+      "path": "results/primary-forecast.jsonl.gz",
+      "bytes": 389695,
+      "sha256": "c6edf5587ac97f07f387e9efd29efaa88f9f6b67236d1bf954a8a3f74b282c37"
+    },
+    {
+      "path": "results/primary-immediate.jsonl.gz",
+      "bytes": 386718,
+      "sha256": "68eff203dd15f4c024d288539edc5dc5afb55f97d02b77c10c87ebe32ecd6a42"
+    },
+    {
+      "path": "results/quality.json",
+      "bytes": 3958,
+      "sha256": "3c5ce43e95b85c4600cc44aa362660959a005d3c5edc9bc10f4f7d02da962c98"
+    },
+    {
+      "path": "results/secondary.json",
+      "bytes": 66474,
+      "sha256": "e6f00fbecaccf4e1fac9a9b12b47a7058852c9a25447c28a5949ae92be954fb7"
+    },
+    {
+      "path": "results/selection-freeze.sha256",
+      "bytes": 91,
+      "sha256": "813067adac4d529f295c2c02ce293cd9245322cfa188c966961e68614cfe0c1d"
+    },
+    {
+      "path": "results/summary.json",
+      "bytes": 4800,
+      "sha256": "b9a85593229f4c134f823d487d26a713ddc0bc56715ce140623982753eb61ffe"
+    },
+    {
+      "path": "results/test-run.log",
+      "bytes": 1807,
+      "sha256": "2cd4ef73b0faaf6a649fc3d5c64010d9cb9c0a8f42d15368dfd716957afe8602"
+    },
+    {
+      "path": "results/validation.json",
+      "bytes": 800,
+      "sha256": "895cf82b2b03c6229ac016eae1f2fb908d93612123be61de20bcb2b2baacfca2"
+    },
+    {
+      "path": "scripts/acquire.py",
+      "bytes": 1183,
+      "sha256": "a73de4cd21bc3286ac43aff994ea0e57104794e492b103131f0df317c09167d7"
+    },
+    {
+      "path": "scripts/study.py",
+      "bytes": 12650,
+      "sha256": "086dad8c9cc9eff11bb9670ea72d9a566e713819fa077a5f241efd3c8c84e2a6"
+    },
+    {
+      "path": "scripts/validate.py",
+      "bytes": 9032,
+      "sha256": "48c87fdb281a57568e90b823ef33c761901f1fa3bc17b3595198b4da647e7a92"
+    },
+    {
+      "path": "sources/manifest.json",
+      "bytes": 644,
+      "sha256": "651f91a97e88da84dac054c24c14bad9d92c5c643b61592e1ef925e2ffd2dfdf"
+    },
+    {
+      "path": "sources/mooncake-manifest.json",
+      "bytes": 1329,
+      "sha256": "3be53823ea456fcdd32c63dd6d30b5dc9f16a0f78eb12642177002bf443ad59b"
+    },
+    {
+      "path": "sources/sglang-manifest.json",
+      "bytes": 1472,
+      "sha256": "4c499beab07b5a9050335c2c00bf7a9f8e96cba37b93b90fad9d5c6f70527a25"
+    },
+    {
+      "path": "src/replay.py",
+      "bytes": 6561,
+      "sha256": "6eade176c74d54b73c4fd684f937f49d381c6cc5a19c5b4eb392d14479f6ec88"
+    },
+    {
+      "path": "tests/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tests/reference.py",
+      "bytes": 3152,
+      "sha256": "27319901cc8587930d0c101e557c1517381a73209347cf8795c0979d213d94a7"
+    },
+    {
+      "path": "tests/test_replay.py",
+      "bytes": 3788,
+      "sha256": "63e198bfdaa5538927800f46323531f69acfa0a9970a19772424db0b59b61ae9"
+    },
+    {
+      "path": "uv.lock",
+      "bytes": 54665,
+      "sha256": "a075df21e075fc8af2df75d8a4d8924c7a4dd35dd835c7512ef648b2ac67049a"
+    },
+    {
+      "path": "website/UI-REVIEW.md",
+      "bytes": 5955,
+      "sha256": "b7d182da9f6139871baf70ae9d2a043f0050704813da10c6ec6e7f04e885b336"
+    },
+    {
+      "path": "website/app.js",
+      "bytes": 18950,
+      "sha256": "5cce0f0af80168941d8a0b6fb30bcef3c3733aa70d8712d462937667f21775b2"
+    },
+    {
+      "path": "website/build.py",
+      "bytes": 11006,
+      "sha256": "3e17cd5c23f6f0b216f8b2d3ae6d13ca77f7ac776718d87c0d9b6b04b0ef4c01"
+    },
+    {
+      "path": "website/editor.html",
+      "bytes": 57003,
+      "sha256": "cad7139ca49ceade484f052857b8bf32568422de36266a5ba5658a8141f33dad"
+    },
+    {
+      "path": "website/fonts/big-shoulders/OFL.txt",
+      "bytes": 4397,
+      "sha256": "fbc746aabf0eb1847dfd92e2efc4596d79fa897d60b8e64062a22f585508fb3f"
+    },
+    {
+      "path": "website/fonts/big-shoulders/SOURCE.txt",
+      "bytes": 512,
+      "sha256": "fb82471cdfc6ff601993956aaf2fdefdbbf029e97eec2842d5f578ecfd1b4cba"
+    },
+    {
+      "path": "website/fonts/big-shoulders/big-shoulders-normal-100-900-latin.woff2",
+      "bytes": 58296,
+      "sha256": "f6bc5bafdcae342b2551cc1068a0ad889621c1a8f6f36254b6224933d266f473"
+    },
+    {
+      "path": "website/fonts/big-shoulders/font-face.css",
+      "bytes": 805,
+      "sha256": "c4dacba1a83b4f981ddf6e1f0e020db04f9b153a5fff9a154f10b646d9320804"
+    },
+    {
+      "path": "website/fonts/public-sans/OFL.txt",
+      "bytes": 4390,
+      "sha256": "157a9e77f7580246e97c769490e2e977ae94399f9d30f4556015c41fe8c28bac"
+    },
+    {
+      "path": "website/fonts/public-sans/SOURCE.txt",
+      "bytes": 621,
+      "sha256": "6889612d9143df04214fcde0d06eb75b6ac0dcbb5e73856ed9cbb80630592fb6"
+    },
+    {
+      "path": "website/fonts/public-sans/font-face.css",
+      "bytes": 1213,
+      "sha256": "faaea853146ce76d40c8c42b6cf30ab31c5530ee488890ac1f940cf602cc2a26"
+    },
+    {
+      "path": "website/fonts/public-sans/public-sans-italic-100-900-latin.woff2",
+      "bytes": 28356,
+      "sha256": "03c56a19a5ee626ef9007edcfca457e57eda0f5d4c8df0f713fbeb6e155b1b00"
+    },
+    {
+      "path": "website/fonts/public-sans/public-sans-normal-100-900-latin.woff2",
+      "bytes": 26636,
+      "sha256": "c1b6da516e0062e9c2f341b3a51dd2d621d946da72f06c6cfe05fd9d2dd8622d"
+    },
+    {
+      "path": "website/style.css",
+      "bytes": 19111,
+      "sha256": "9d02c93a539cb0df11e74815eddff315b13038160cd1accaa3b0c8aebf4ae71d"
+    },
+    {
+      "path": "website/template.html",
+      "bytes": 22673,
+      "sha256": "5eddaaa093d32ea3c901a1f451442a5e440f1bd34d925590923db57bba07c32c"
+    }
+  ]
+}
