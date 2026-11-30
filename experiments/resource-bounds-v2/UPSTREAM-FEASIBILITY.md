@@ -1,0 +1,13 @@
+# Maintained simulator feasibility
+
+Status: setup in progress; no benchmark, research registration or scored comparison.
+
+Pinned current SGLang source: f300e5fa79be99c6f27d4af03a86eedb23b075f0. Source and simulator come from the same monorepo checkout. The original project’s pinned source and all59 original tracked files remain unchanged.
+
+Read the maintained in-process runner, serving runner and cache-hit-ratio test files completely; read current Python package manifests (CUDA, CPU and other-platform variants), simulator README/pyproject, advanced-feature guide and CPU compatibility workflow. The current simulator README exactly matches the older local copy. Selected-file acquisition is not a full monorepo read. A requested test/conftest.py path returned404; this is retained as an acquisition miss, not an execution failure.
+
+The maintained in-process test uses dummy model configuration, skip-tokenizer mode, a finite4096-token device cache, hierarchical cache, authored replay times and real SGLang request/scheduler lifecycle. Its cache test exercises cold/device/host/storage reuse. Passing those fixtures would establish integration feasibility only, not hardware calibration or new policy effectiveness.
+
+Python3.12 isolated environment created under workspace work/. AISimulate0.13.0 registry metadata declares Apache-2.0 and Python>=3.11,<3.14. Torch2.14.1/SDK/pytest resolution succeeds on this macOS arm64 host. Their first installation is live; logs retained outside the public repo. Do not install into a shared environment or use GPU/MPS inference. Run with SGLANG_USE_CPU_ENGINE=1, CUDA_VISIBLE_DEVICES empty, JAX_PLATFORMS=cpu and bounded CPU threads. No model weights needed for these upstream dummy fixtures.
+
+The default SGLang package has substantial GPU dependencies; the upstream other-platform manifest provides runtime_base/srt_empty, with Torch installed separately. A compatible runtime import and actual maintained smoke test are still required. Do not claim runtime success from dependency resolution. Do not substitute a handwritten queue simply because installing the stronger reference takes work.

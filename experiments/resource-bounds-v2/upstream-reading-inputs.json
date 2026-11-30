@@ -1,0 +1,60 @@
+{
+  "revision": "f300e5fa79be99c6f27d4af03a86eedb23b075f0",
+  "files": [
+    {
+      "local_acquired_name": ".github--workflows--_pr-test-simulator-cpu.yml",
+      "sha256": "18666794861f11f81e6979db8517c7af7fce37bafd94349a778750aa01f677f8",
+      "bytes": 4190
+    },
+    {
+      "local_acquired_name": "LICENSE",
+      "sha256": "1495e1e757ef4d0925a2350563cf5754bb23c51701a8ec4fb3c5cdcbedae6747",
+      "bytes": 11346
+    },
+    {
+      "local_acquired_name": "docs--docs--advanced_features--sglang_simulator.mdx",
+      "sha256": "c5fd0cefb3460b12e59f6a1c3a4cd5c61e167d79d37710cf9d50a1aa2c2d9b11",
+      "bytes": 4624
+    },
+    {
+      "local_acquired_name": "python--pyproject.toml",
+      "sha256": "e08b79a6aa1d09a4b4ac732a99b036af4e45017572b55513f0099dbefcb7f548",
+      "bytes": 7890
+    },
+    {
+      "local_acquired_name": "python--pyproject_cpu.toml",
+      "sha256": "f8ed6161536e75c65866219aadebf8549f181f6fb034a96a2dabbec702846f3e",
+      "bytes": 4047
+    },
+    {
+      "local_acquired_name": "python--pyproject_other.toml",
+      "sha256": "a8e17c7885e205a50b24373ce2e82f5664f1834685b7b3697bf5498ba63eddba",
+      "bytes": 9382
+    },
+    {
+      "local_acquired_name": "tools--sglang-simulator--README.md",
+      "sha256": "74b97d09a5de4819dc12de858a74651112f7384c8f343732f03bffb71c3999c1",
+      "bytes": 13570
+    },
+    {
+      "local_acquired_name": "tools--sglang-simulator--pyproject.toml",
+      "sha256": "8dab049152bb3bdc5c2a21934cf90081b9d29b90d945f6b25a428f7a67e42462",
+      "bytes": 536
+    },
+    {
+      "local_acquired_name": "tools--sglang-simulator--test--test_simulation_cache_hit_ratio.py",
+      "sha256": "e75ac2788aad7d96b281257a298ed70358d907803a90ef7b86808d9608477e4e",
+      "bytes": 2661
+    },
+    {
+      "local_acquired_name": "tools--sglang-simulator--test--test_simulation_sglang_runner.py",
+      "sha256": "bc0d43275378b24fb4d331d8490e8ecddffe9ce3165fa17bd8cf891ff8e3add6",
+      "bytes": 3579
+    },
+    {
+      "local_acquired_name": "tools--sglang-simulator--test--test_simulation_sglang_serving.py",
+      "sha256": "9d9a9b9767fec9a4bb7d0854aa5c363c0a445639c521351844b2276caf7ee685",
+      "bytes": 5356
+    }
+  ]
+}
