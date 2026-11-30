@@ -1,0 +1,11 @@
+# Anonymized input adapter: setup only
+
+No comparative study is registered or scored. The adapter supports checking the maintained simulator with artificial token IDs. It does not recover the prompts, tokenization, or generated text.
+
+Each full 512-token block receives an injective two-token code repeated to fill the block. This supports more block identifiers than the 151,936-entry vocabulary. Repeated full-block sequences preserve prefix equality at **512-token cache pages**. Other page sizes are unsupported: a shorter page could create false reuse from a partially equal code. The upstream smoke fixture uses 256-token pages; leave that upstream fixture unchanged, and explicitly set and validate 512 pages for any adapter-based integration.
+
+An incomplete final block uses a reserved marker and request-index code. Short tails can share token prefixes; they contain no complete cache page and must never be counted as reusable blocks. This conservatively represents unknown tail identity. Keep original hash IDs in the evidence mapping so an independent validator can compare page-prefix accounting against hash-prefix accounting.
+
+The encoder rejects malformed metadata and reports context exclusions without truncation. The dummy fixture has a 40,960-token context limit. A compatibility inventory with **one assumed output token** finds 489/23,608 ToolAgent, 561/12,031 Conversation, and 306/3,993 Synthetic requests exceeding that limit. These are setup counts, not a frozen cohort or study results. Original trace output lengths vary; a one-output-token study would alter the workload and must be explicitly justified and registered. Prefer preserving actual output lengths when assessing serving behavior; recalculate eligibility under the final registered configuration. Do not silently increase the model context or discard long requests.
+
+Four authored unit checks pass: distinct block codes and vocabulary bounds; token-page prefix lengths versus an independent hash-prefix oracle; tail length and explicit context exclusion; malformed metadata rejection. These checks establish only the adapter properties exercised, not maintained-runtime cache correctness. Actual simulator integration and independent accounting are still required.
