@@ -1,0 +1,26 @@
+{
+  "baseline_head": "f31f1a92fd91ac0bd92eaddc52d81ddb45b03340",
+  "files": {
+    ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "app.js": "5cce0f0af80168941d8a0b6fb30bcef3c3733aa70d8712d462937667f21775b2",
+    "data.js": "fe3d471791e0c4a0f38650f96cd428534ce8665d0b86e032790284be09a0446a",
+    "downloads/FINDINGS.md": "b287c73d3f5654b64bd02267f3badbcc688172080202f2a22416b3dd3b7eec8c",
+    "downloads/PROTOCOL.md": "f1e9ae7eaf93eca99c551d2eb0773d670300d31986f7ef794d82fefcd4f8aeaf",
+    "downloads/SOURCE_COVERAGE.md": "7a068a0529eb1910368b11297c52838cf4010590db811c8e0dd662040ff91a7e",
+    "downloads/secondary.json": "e6f00fbecaccf4e1fac9a9b12b47a7058852c9a25447c28a5949ae92be954fb7",
+    "downloads/source.zip": "a344897786184f4f40baa475236f93b791a3b6baca219a24da2a1205eff64499",
+    "downloads/summary.json": "b9a85593229f4c134f823d487d26a713ddc0bc56715ce140623982753eb61ffe",
+    "downloads/validation.json": "895cf82b2b03c6229ac016eae1f2fb908d93612123be61de20bcb2b2baacfca2",
+    "favicon.svg": "5593b0e83713da8f19168535af966ec166412428ea7a34cb3f12314d6047d963",
+    "fonts/big-shoulders/OFL.txt": "fbc746aabf0eb1847dfd92e2efc4596d79fa897d60b8e64062a22f585508fb3f",
+    "fonts/big-shoulders/SOURCE.txt": "fb82471cdfc6ff601993956aaf2fdefdbbf029e97eec2842d5f578ecfd1b4cba",
+    "fonts/big-shoulders/big-shoulders-normal-100-900-latin.woff2": "f6bc5bafdcae342b2551cc1068a0ad889621c1a8f6f36254b6224933d266f473",
+    "fonts/big-shoulders/font-face.css": "c4dacba1a83b4f981ddf6e1f0e020db04f9b153a5fff9a154f10b646d9320804",
+    "fonts/public-sans/OFL.txt": "157a9e77f7580246e97c769490e2e977ae94399f9d30f4556015c41fe8c28bac",
+    "fonts/public-sans/SOURCE.txt": "6889612d9143df04214fcde0d06eb75b6ac0dcbb5e73856ed9cbb80630592fb6",
+    "fonts/public-sans/font-face.css": "faaea853146ce76d40c8c42b6cf30ab31c5530ee488890ac1f940cf602cc2a26",
+    "fonts/public-sans/public-sans-italic-100-900-latin.woff2": "03c56a19a5ee626ef9007edcfca457e57eda0f5d4c8df0f713fbeb6e155b1b00",
+    "fonts/public-sans/public-sans-normal-100-900-latin.woff2": "c1b6da516e0062e9c2f341b3a51dd2d621d946da72f06c6cfe05fd9d2dd8622d",
+    "index.html": "983574de41b026855cb570a29515d4730de189e6c9422dd973acfa9e201c8f28"
+  }
+}
