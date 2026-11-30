@@ -49,6 +49,12 @@ class AdapterTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 encode_request(row, 0, context_limit=40960)
 
+    def test_incompatible_cache_page_size_is_rejected(self):
+        for size in [1, 128, 256, 1024, True]:
+            with self.assertRaises(ValueError):
+                encode_request({"input_length": 512, "hash_ids": [0]}, 0,
+                               context_limit=40960, page_size=size)
+
 
 if __name__ == "__main__":
     unittest.main()

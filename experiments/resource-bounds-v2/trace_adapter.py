@@ -24,8 +24,10 @@ def encode_block(identifier):
     return [TOKEN_OFFSET + high, TOKEN_OFFSET + low] * (BLOCK_SIZE // 2)
 
 
-def encode_request(row, request_index, *, context_limit, output_length=1):
+def encode_request(row, request_index, *, context_limit, output_length=1, page_size=512):
     """Return a request or an explicit exclusion; never truncate to context."""
+    if _integer(page_size, "page_size", 1) != BLOCK_SIZE:
+        raise ValueError("Anonymized block encoding requires 512-token cache pages")
     index = _integer(request_index, "request_index")
     length = _integer(row["input_length"], "input_length", 1)
     limit = _integer(context_limit, "context_limit", 1)

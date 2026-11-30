@@ -1,0 +1,40 @@
+{
+  "scope": "Complete metadata adapter validation; no serving run or policy comparison",
+  "context_limit": 40960,
+  "fixture_output_length": 1,
+  "page_size": 512,
+  "traces": [
+    {
+      "path": "FAST25-release/traces/toolagent_trace.jsonl",
+      "sha256": "48a2db1a13d3bc05e6330140c64f604ba366df20d3c9e128b5c35a01c1fa5f71",
+      "rows": 23608,
+      "distinct_identifiers_checked": 183300,
+      "encoded_requests_checked": 23119,
+      "context_exclusions_checked": 489,
+      "full_pages_decoded": 322238
+    },
+    {
+      "path": "FAST25-release/traces/conversation_trace.jsonl",
+      "sha256": "b8cbb061a85206d729d91cdc2981f43c9e0d99209dce588d3af5f7934408b9df",
+      "rows": 12031,
+      "distinct_identifiers_checked": 182790,
+      "encoded_requests_checked": 11470,
+      "context_exclusions_checked": 561,
+      "full_pages_decoded": 202563
+    },
+    {
+      "path": "FAST25-release/traces/synthetic_trace.jsonl",
+      "sha256": "bd070915a98fc0ed264d7cfef2ce746002eb3076a695ec31ba2674c0111ec131",
+      "rows": 3993,
+      "distinct_identifiers_checked": 43924,
+      "encoded_requests_checked": 3687,
+      "context_exclusions_checked": 306,
+      "full_pages_decoded": 83667
+    }
+  ],
+  "source_sha256": {
+    "trace_adapter.py": "dbf5b87eaccae15c183625fd956a63904ef1a416d67e22000191625008a42357",
+    "verify_trace_adapter.py": "58143ceb280939a476a6ef7ff083d6ea038ee92e7d792a98ddb02513986b8e13"
+  },
+  "status": "pass"
+}
