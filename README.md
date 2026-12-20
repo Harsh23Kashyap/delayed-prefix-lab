@@ -6,6 +6,9 @@ The study models delayed cache visibility and independently implements a deferra
 
 ## Reproduce
 
+
+For the commands below, first use the isolated research checkout described in the [reproduction guide](presentation/REPRODUCING.md). This branch also contains maintained website and publishing changes.
+
 ```sh
 uv sync --frozen
 uv run python scripts/acquire.py
