@@ -4,6 +4,10 @@ from html.parser import HTMLParser
 import argparse, hashlib, json, re
 
 REPLACEMENTS = {
+    'Two requests need the same context. Computing it twice costs work. Waiting costs time. Where should the scheduler draw the line?': 'Two requests need the same prefix. The scheduler can compute it twice or make the second request wait. The replay shows where each choice costs time or extra work.',
+    'Real anonymous arrivals; explicit simulated service times.': 'The arrival times come from anonymized traces. The service times are simulated.',
+    'One fewer miss.': 'One fewer missed deadline.',
+    'Too much saved work lost.': 'The policy missed the work-saving target.',
     'What it set out to do.': 'Research question.',
     'Method in plain terms.': 'Method.',
     'What this application can establish': 'What the results show',
