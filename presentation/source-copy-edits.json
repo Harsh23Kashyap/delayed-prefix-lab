@@ -12,7 +12,9 @@
     },
     "README.md": {
       "before": "a3c00a8724bd17be4393ac92041db1e7e2dac15ebf4af8511973b2c361988709",
-      "after": "ead75a4308198a7175d764af3f15225e57118e9a95758c612ad41d95f46873ab"
+      "after": "66f439c27d7ad5965e6a70116632ed89d82f122be95071b0cb64eee6f7ba5056",
+      "website_navigation": "[Original study website](https://harsh23kashyap.github.io/delayed-prefix-lab/) \u00b7 [Interactive review](https://harsh23kashyap.github.io/delayed-prefix-lab/upgraded/)",
+      "before_navigation": "ead75a4308198a7175d764af3f15225e57118e9a95758c612ad41d95f46873ab"
     }
   }
 }

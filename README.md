@@ -1,5 +1,7 @@
 # Delayed Prefix Lab
 
+[Original study website](https://harsh23kashyap.github.io/delayed-prefix-lab/) · [Interactive review](https://harsh23kashyap.github.io/delayed-prefix-lab/upgraded/)
+
 A CPU trace study of waiting for an in-flight shared prefix, motivated by [Strata](https://www.usenix.org/conference/osdi26/presentation/xie-zhiqiang). The deadline-aware extension **failed its frozen primary rule**: one fewer logical deadline miss, but only 88.50% of the control's computed-token savings retained against a required 95%. The p95 condition passed. All results are saved simulation outputs over real anonymized Mooncake trace metadata.
 
 The study models delayed cache visibility and independently implements a deferral component. Strata already has shared-prefix deferral and starvation protection. This does not reproduce its GPU I/O, complete scheduler or production performance.
